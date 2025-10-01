@@ -4,38 +4,41 @@ A simple, modern real estate agency website built with HTML, CSS, JavaScript, an
 
 ## Features
 
-### 🏠 Homepage (index.html)
-- **Header**: Logo and navigation menu (Home, Listings, Contact)
-- **Hero Section**: Welcome message with call-to-action button
-- **Featured Properties**: 3 property cards with images, descriptions, and prices
-- **Footer**: Contact information and quick links
+### 🏠 Homepage (`index.html`)
+- **Header**: Logo and navigation (Accueil, À Propos, Recherche, Contact)
+- **Hero**: Basic background image with text and two buttons: Services (À Propos) and Rechercher (Recherche)
+- **Search Section**: Filters displayed as the first content section
+- **Top Properties**: 4-5 meilleures propriétés en vente
+- **Footer**: Contact info and quick links
 
-### 🎨 Styling (style.css)
-- **Modern Design**: Clean, professional layout with gradient backgrounds
-- **Responsive**: Mobile-friendly design that works on all devices
-- **Color Palette**: Neutral colors (white, gray, blue) as requested
-- **Hover Effects**: Interactive property cards with smooth animations
-- **Typography**: Clean, readable fonts with proper hierarchy
+### 🎨 Styling (`style.css`)
+- **Modern Design**: Clean, professional layout
+- **Hero Simplified**: Background image + text + 2 buttons (no glass/blur effect)
+- **Responsive**: Mobile-first, works on all devices
+- **Hover Effects**: Subtle animations on cards
+- **Typography**: Clean, readable fonts
 
-### ⚡ JavaScript (script.js)
-- **Alert Function**: Shows "Thank you for your interest!" when buttons are clicked
-- **Smooth Scrolling**: Navigation links scroll smoothly to sections
-- **Header Animation**: Header background changes on scroll
-- **Card Animations**: Property cards animate into view when scrolling
-- **Form Validation**: Client-side validation for the contact form
+### ⚡ JavaScript (`script.js`)
+- **Menu**: Burger menu and header scroll effect
+- **Search Filters**: Filter by type, price range, location, bedrooms
+- **Animations**: Cards animate into view
+- **Forms**: Basic client-side validation
 
-### 📧 Contact Form (contact.php)
-- **Form Fields**: Name, Email, and Message inputs
-- **PHP Processing**: Collects and displays submitted form data
-- **Validation**: Server-side validation with error handling
-- **User Feedback**: Success/error messages displayed to users
-- **No Database**: Simple display of submitted data (as requested)
+### 📄 Pages ajoutées
+- **`a-propos.html`**: Objectifs, mission de l'agence et services (vente, location, financement…)
+- **`recherche.html`**: Page de recherche avec la même barre de filtres en haut + toutes les propriétés listées
+- **`contact.html`**: Page de contact 100% statique (HTML/CSS/JS) pour Netlify
+
+Note: `contact.php` existe pour usage local (XAMPP), mais pour Netlify utilisez `contact.html` (aucun backend requis).
 
 ## File Structure
 ```
 ImmoZen/
 ├── index.html          # Main homepage
-├── contact.php         # Contact form page
+├── a-propos.html       # À propos (mission + services)
+├── recherche.html      # Recherche + toutes les propriétés
+├── contact.html        # Contact statique (Netlify)
+├── contact.php         # Contact PHP (en local)
 ├── style.css          # All styling and responsive design
 ├── script.js          # JavaScript functionality
 └── README.md          # This file
@@ -47,12 +50,16 @@ ImmoZen/
 - XAMPP (or any PHP server) installed and running
 - Files placed in `htdocs/Immozen/` directory
 
-### Steps
+### Steps (Local XAMPP)
 1. Start XAMPP Control Panel
 2. Start Apache server
-3. Open your browser and navigate to:
-   - Homepage: `http://localhost/Immozen/`
-   - Contact: `http://localhost/Immozen/contact.php`
+3. Navigate:
+   - Accueil: `http://localhost/Immozen/`
+   - Contact (PHP): `http://localhost/Immozen/contact.php`
+
+### Deploy on Netlify
+- Le site est statique. Déployez tout le dossier `ImmoZen/`.
+- Utilisez `contact.html` (pas de PHP sur Netlify).
 
 ## Testing the Features
 

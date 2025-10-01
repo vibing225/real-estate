@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche de Propriétés - Mayaci Immobilier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Mayaci Immobilier</h1>
+                <span class="tagline">Excellence Immobilière</span>
+            </div>
+            <nav class="nav">
+                <ul id="nav-menu">
+                    <li><a href="index.html#home">Accueil</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="recherche.html">Recherche</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="burger-menu" id="burger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section (Top) -->
+    <section id="search-section" class="search-section" style="margin-top: 80px;">
+        <div class="container">
+            <h2 class="section-title">Recherchez une Propriété</h2>
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label for="location-filter">Localisation</label>
+                    <select id="location-filter" onchange="filterProperties()">
+                        <option value="">Toutes les Localisations</option>
+                        <option value="Conakry">Conakry</option>
+                        <option value="Kankan">Kankan</option>
+                        <option value="Labé">Labé</option>
+                        <option value="Kindia">Kindia</option>
+                        <option value="Mamou">Mamou</option>
+                        <option value="Boké">Boké</option>
+                        <option value="Faranah">Faranah</option>
+                        <option value="Siguiri">Siguiri</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="type-filter">Type de Propriété</label>
+                    <select id="type-filter" onchange="filterProperties()">
+                        <option value="">Tous les Types</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Condo">Appartement</option>
+                        <option value="House">Maison</option>
+                        <option value="Apartment">Appartement</option>
+                        <option value="Townhouse">Maison de Ville</option>
+                        <option value="Penthouse">Penthouse</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price-filter">Gamme de Prix</label>
+                    <select id="price-filter" onchange="filterProperties()">
+                        <option value="">Tous les Prix</option>
+                        <option value="0-50000000">Moins de 50M GNF</option>
+                        <option value="50000000-100000000">50M - 100M GNF</option>
+                        <option value="100000000-200000000">100M - 200M GNF</option>
+                        <option value="200000000-500000000">200M - 500M GNF</option>
+                        <option value="500000000-999999999999">500M+ GNF</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="bedrooms-filter">Chambres</label>
+                    <select id="bedrooms-filter" onchange="filterProperties()">
+                        <option value="">Toutes</option>
+                        <option value="1">1+</option>
+                        <option value="2">2+</option>
+                        <option value="3">3+</option>
+                        <option value="4">4+</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+                <button class="reset-btn" onclick="resetFilters()">Réinitialiser</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Listings -->
+    <section id="listings" class="featured-properties">
+        <div class="container">
+            <h2 class="section-title">Toutes les Propriétés Disponibles</h2>
+            <div class="properties-grid" id="properties-container">
+                <!-- Property 1 -->
+                <div class="property-card" data-location="Conakry" data-type="Villa" data-price="450000000" data-bedrooms="4">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&h=250&fit=crop" alt="Villa Moderne">
+                    </div>
+                    <div class="property-info">
+                        <h3>Villa Moderne Kaloum</h3>
+                        <p class="property-location">Kaloum, Conakry</p>
+                        <p class="property-description">Magnifique villa de 4 chambres avec vue sur l'océan Atlantique, aménagements modernes et grand jardin tropical.</p>
+                        <div class="property-details">
+                            <span>🛏️ 4 Chambres</span>
+                            <span>🚿 3 Salles de bain</span>
+                            <span>📐 300 m²</span>
+                        </div>
+                        <div class="property-price">450,000,000 GNF</div>
+                        <button class="view-details-btn" onclick="showInterest()">Voir Détails</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-location="Conakry" data-type="Apartment" data-price="180000000" data-bedrooms="2">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Appartement Centre-ville">
+                    </div>
+                    <div class="property-info">
+                        <h3>Appartement Almamya</h3>
+                        <p class="property-location">Almamya, Conakry</p>
+                        <p class="property-description">Appartement de luxe de 2 chambres au cœur de la ville avec finitions haut de gamme et accès terrasse.</p>
+                        <div class="property-details">
+                            <span>🛏️ 2 Chambres</span>
+                            <span>🚿 2 Salles de bain</span>
+                            <span>📐 120 m²</span>
+                        </div>
+                        <div class="property-price">180,000,000 GNF</div>
+                        <button class="view-details-btn" onclick="showInterest()">Voir Détails</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-location="Kankan" data-type="Villa" data-price="320000000" data-bedrooms="3">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Villa Kankan">
+                    </div>
+                    <div class="property-info">
+                        <h3>Villa Prestige Kankan</h3>
+                        <p class="property-location">Centre-ville, Kankan</p>
+                        <p class="property-description">Villa luxueuse avec vue imprenable sur le fleuve Milo, terrasse privée et aménagements haut de gamme.</p>
+                        <div class="property-details">
+                            <span>🛏️ 3 Chambres</span>
+                            <span>🚿 3 Salles de bain</span>
+                            <span>📐 250 m²</span>
+                        </div>
+                        <div class="property-price">320,000,000 GNF</div>
+                        <button class="view-details-btn" onclick="showInterest()">Voir Détails</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-location="Kindia" data-type="House" data-price="280000000" data-bedrooms="4">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Maison Kindia">
+                    </div>
+                    <div class="property-info">
+                        <h3>Maison Familiale Kindia</h3>
+                        <p class="property-location">Quartier Résidentiel, Kindia</p>
+                        <p class="property-description">Superbe maison de 4 chambres avec jardin privé, vue panoramique sur les montagnes et design moderne.</p>
+                        <div class="property-details">
+                            <span>🛏️ 4 Chambres</span>
+                            <span>🚿 3 Salles de bain</span>
+                            <span>📐 280 m²</span>
+                        </div>
+                        <div class="property-price">280,000,000 GNF</div>
+                        <button class="view-details-btn" onclick="showInterest()">Voir Détails</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-location="Labé" data-type="House" data-price="150000000" data-bedrooms="3">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&h=250&fit=crop" alt="Maison Labé">
+                    </div>
+                    <div class="property-info">
+                        <h3>Maison Confortable Labé</h3>
+                        <p class="property-location">Quartier Populaire, Labé</p>
+                        <p class="property-description">Charmante maison familiale de 3 chambres avec grande cour, parfaite pour les familles grandissantes.</p>
+                        <div class="property-details">
+                            <span>🛏️ 3 Chambres</span>
+                            <span>🚿 2 Salles de bain</span>
+                            <span>📐 180 m²</span>
+                        </div>
+                        <div class="property-price">150,000,000 GNF</div>
+                        <button class="view-details-btn" onclick="showInterest()">Voir Détails</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="no-results" class="no-results" style="display:none;">Aucun résultat trouvé. Essayez d'ajuster vos filtres.</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mayaci Immobilier</h3>
+                    <p>Votre partenaire de confiance pour trouver la maison parfaite.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Informations de Contact</h4>
+                    <p>📧 info@mayaci-immobilier.gn</p>
+                    <p>📞 +224 622 123 456</p>
+                    <p>📍 Kaloum, Conakry, Guinée</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="index.html#home">Accueil</a></li>
+                        <li><a href="a-propos.html">À Propos</a></li>
+                        <li><a href="recherche.html">Recherche</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mayaci Immobilier. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

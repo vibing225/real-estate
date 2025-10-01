@@ -240,7 +240,7 @@ body.menu-open {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.35);
     z-index: 2;
 }
 
@@ -254,15 +254,14 @@ body.menu-open {
 }
 
 .hero:hover .hero-bg-image {
-    transform: scale(1.02);
+    transform: none;
 }
 
 .hero-content {
-    max-width: 00px;
+    max-width: 900px;
     padding: 2rem 1rem;
     position: relative;
     z-index: 3;
-    animation: fadeInUp 1s ease-out;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -271,22 +270,20 @@ body.menu-open {
 }
 
 .hero-text-box {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 15px;
-    padding: 2rem 1.5rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1.5rem 1rem;
+    box-shadow: none;
 }
 
 @keyframes fadeInUp {
     from {
-        opacity: 0.2;
-        transform: translateY(30px);
+        opacity: 0.4;
+        transform: translateY(10px);
     }
     to {
-        opacity: 0.6;
+        opacity: 1;
         transform: translateY(0);
     }
 }
@@ -361,15 +358,15 @@ body.menu-open {
 }
 
 .cta-button.primary {
-    background: linear-gradient(45deg, #4a90e2, #357abd);
+    background: linear-gradient(45deg, #d4a574, #b8956a);
     color: white;
-    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+    box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
 }
 
 .cta-button.primary:hover {
-    background: linear-gradient(45deg, #357abd, #2968a3);
+    background: linear-gradient(45deg, #b8956a, #a08660);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.6);
+    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.6);
 }
 
 .cta-button.secondary {
@@ -407,14 +404,12 @@ body.menu-open {
 }
 
 .hero-text-box {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     padding: 1rem 0.8rem;
     margin: 0 0.3rem;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: none;
 }
 
 .hero h2 {
@@ -510,7 +505,7 @@ body.menu-open {
 /* Desktop Styles */
 @media (min-width: 769px) {
     .hero-content {
-        max-width: 1000px;
+        max-width: 900px;
         padding: 3rem 2rem;
     }
     
@@ -636,7 +631,7 @@ body.menu-open {
 
 .filter-group select:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #d4a574;
 }
 
 .search-btn, .reset-btn {
@@ -650,7 +645,7 @@ body.menu-open {
 }
 
 .search-btn {
-    background: linear-gradient(45deg, #667eea, #764ba2);
+    background: linear-gradient(45deg, #d4a574, #b8956a);
     color: white;
 }
 
@@ -761,12 +756,12 @@ body.menu-open {
 .property-price {
     font-size: 1.8rem;
     font-weight: bold;
-    color: #667eea;
+    color: #d4a574;
     margin-bottom: 1rem;
 }
 
 .view-details-btn {
-    background: #667eea;
+    background: #d4a574;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -778,7 +773,7 @@ body.menu-open {
 }
 
 .view-details-btn:hover {
-    background: #5a6fd8;
+    background: #b8956a;
     transform: translateY(-1px);
 }
 
@@ -891,7 +886,7 @@ body.menu-open {
 
 
 .submit-btn {
-    background: linear-gradient(45deg, #667eea, #764ba2);
+    background: linear-gradient(45deg, #d4a574, #b8956a);
     color: white;
     border: none;
     padding: 12px 30px;

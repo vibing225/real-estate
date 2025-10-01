@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mayaci Immobilier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Mayaci Immobilier</h1>
+                <span class="tagline">Excellence Immobilière</span>
+            </div>
+            <nav class="nav">
+                <ul id="nav-menu">
+                    <li><a href="index.html#home">Accueil</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="recherche.html">Recherche</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="burger-menu" id="burger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact-section" style="margin-top: 90px; padding: 60px 0; background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Nous répondons sous 24h ouvrées.</p>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nom Complet *</label>
+                    <input type="text" id="name" name="name" required placeholder="Entrez votre nom complet">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresse Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="Entrez votre adresse email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Parlez-nous de vos besoins immobiliers..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Envoyer</button>
+                <div id="contactSuccess" style="display:none; margin-top:1rem; color:#155724; background:#d4edda; border:1px solid #c3e6cb; padding:12px; border-radius:8px;">Merci ! Votre message a été enregistré localement (démo sans serveur).</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mayaci Immobilier</h3>
+                    <p>Votre partenaire de confiance pour trouver la maison parfaite.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Informations de Contact</h4>
+                    <p>📧 info@mayaci-immobilier.gn</p>
+                    <p>📞 +224 622 123 456</p>
+                    <p>📍 Kaloum, Conakry, Guinée</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="index.html#home">Accueil</a></li>
+                        <li><a href="a-propos.html">À Propos</a></li>
+                        <li><a href="recherche.html">Recherche</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mayaci Immobilier. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            // Basic client-side validation
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if(!name || !email || !message){
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            // Simulate submit (store to localStorage as demo)
+            const payload = { name, email, message, ts: new Date().toISOString() };
+            const existing = JSON.parse(localStorage.getItem('immozen_contacts')||'[]');
+            existing.push(payload);
+            localStorage.setItem('immozen_contacts', JSON.stringify(existing));
+            document.getElementById('contactSuccess').style.display = 'block';
+            (this).reset();
+        });
+    </script>
+</body>
+</html>
